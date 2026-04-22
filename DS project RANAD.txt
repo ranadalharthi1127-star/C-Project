@@ -1,0 +1,373 @@
+//Name:Ranad Hamad Alharthi
+//ID:2006868
+//Section:C61
+//Project
+#include <iostream>
+#include<cstdlib>
+using namespace std;
+//Class Employee_Node it's the main class 
+class Employee_Node
+{
+    //This is the main variables
+    private:	
+    string Name;
+    int ID;
+    double Salary;
+    string  FirstDayWork;
+    string  PhoneNumber;
+    string  Address;
+    int  WorkHours;
+    //This pointer will pointed on this employee and it's contian the main method Employee_Node()
+    //Employee_Node() it's a constructor when it's call the class it will initalized for the main variables
+    Employee_Node* Next_Employee;
+    public:
+	Employee_Node() { 
+	    Name = ""; ID = 0;FirstDayWork="";PhoneNumber="";Address="";WorkHours=0; Salary = 0.0;
+	Next_Employee = NULL; 
+	    
+	}
+    Employee_Node(string name_emp, int id_emp,string FirstDayWork_emp,string PhoneNumber_emp,string Address_emp,
+    int WorkHours_emp, double salary_emp) 
+    { 
+        this->Name = name_emp; this->ID = id_emp;this->FirstDayWork = FirstDayWork_emp;
+        this->PhoneNumber = PhoneNumber_emp;this->Address = Address_emp;this->WorkHours = WorkHours_emp; 
+        this->Salary = salary_emp; Next_Employee = NULL;
+        }
+        //All the Getters will return the whole variables
+    int Get_ID_Employee() { 
+        return ID;
+        }
+    string Get_Name_Employee() {
+        return Name;
+        }
+    string Get_FirstDayWork_Employee() { 
+        return FirstDayWork; 
+        
+    }
+    string Get_PhoneNumber_Employee() {
+        return PhoneNumber;
+        }
+    string Get_Address_Employee() { 
+        return Address;
+        }
+    int Get_WorkHours_Employee() { 
+        return WorkHours;
+        }
+    double Get_Salary_Employee() { 
+        return Salary; 
+        
+    }
+    Employee_Node* Get_Next_Employee() { 
+        return Next_Employee;
+        }
+    void Set_Next_Employee(Employee_Node* next_emp) { 
+        this->Next_Employee = next_emp;
+        }
+
+ void Set_ID_Employee(int id_emp) {
+     this->ID = id_emp;
+     }
+    void Set_Name_Employee(string name_emp) {
+        this->Name = name_emp; 
+        
+    }
+    void Set_FirstDayWork_Employee(string FirstDayWork_emp) {
+        this->FirstDayWork = FirstDayWork_emp;
+        }
+    void Set_PhoneNumber_Employee(string PhoneNumber_emp) { 
+        this->PhoneNumber = PhoneNumber_emp;
+        
+    }
+    void Set_Address_Employee(string Address_emp) {
+        this->Address = Address_emp;
+        }
+    void Set_WorkHours_Employee(int WorkHours_emp) { 
+        this->WorkHours = WorkHours_emp;  
+    }
+    void Set_Salary_Employee(double salary_emp) {
+        this->Salary = salary_emp;
+        }
+};
+//Class Employee_List it contain object from the head which is keep the enterd value
+class Employee_List
+{
+    public:
+			Employee_Node* head;
+    int Count_Employee;//This variable Will use to know the NO. of employee that is enterd
+    Employee_List() {
+        head = NULL; Count_Employee = 0; 
+        //Employee_List() it's a constructor when it's call the class it will initalized the main variable in the head
+    }
+//This method and it's the insert method and it's to insert a new employee
+//The information of the new emplooy will enterd by the user
+    void InsertEmployeeRecord(string name_emp,int id_emp,string FirstDayWork_emp,string PhoneNumber_emp,
+    string Address_emp,int WorkHours_emp,double salary_emp)
+    {
+        
+        Employee_Node* node_emp = new Employee_Node(name_emp, id_emp,FirstDayWork_emp,PhoneNumber_emp,
+        Address_emp,WorkHours_emp, salary_emp);
+        if (head == NULL)
+        {
+            node_emp->Set_Next_Employee(head);
+            head = node_emp; Count_Employee++;
+            cout<< "(The employee record was added successfully).";
+            return;
+        }
+        Employee_Node* newnode_emp = head;
+        while (newnode_emp->Get_Next_Employee() != NULL)
+        {
+            newnode_emp = newnode_emp->Get_Next_Employee();
+        }
+        node_emp->Set_Next_Employee(newnode_emp->Get_Next_Employee());
+        newnode_emp->Set_Next_Employee(node_emp);
+        Count_Employee++;
+        cout<< "(The employee record was added successfully).";
+    }
+    //This method will print all the employee information which is in the object head
+    //If ther is no information it will print (List is Empty)
+    void ShowEmployee()
+    {
+        if (head == NULL)
+        {
+            cout<< "\n(List employee is Empty).\n***********";
+            return;
+        }
+        int count = 1;
+        Employee_Node* node_emp = head;
+            cout << "\nThe list of employees in the system are : \n***********";
+        while (node_emp != NULL)
+        {
+            cout << "\n\t" << count++ << ". Employee Name = " << node_emp->Get_Name_Employee();
+            cout << "\n\t   Employee ID   = " << node_emp->Get_ID_Employee();
+            cout << "\n\t   Employee First day of work   = " << node_emp->Get_FirstDayWork_Employee();
+            cout << "\n\t   Employee Phone number   = " << node_emp->Get_PhoneNumber_Employee();
+            cout << "\n\t   Employee Address   = " << node_emp->Get_Address_Employee();
+            cout << "\n\t   Employee Work hours   = " << node_emp->Get_WorkHours_Employee();
+            cout << "\n\t   Employee Salary  = " << node_emp->Get_Salary_Employee() <<" S.R "<< "\n***********";
+            node_emp = node_emp->Get_Next_Employee();
+        }
+        cout << "\n\tAnd so on";
+    }
+    //This method will print the information, the Eemployee ID from the user 
+    //If there is nothing it will print (There is no record of this employee in this system)
+     void SearchEmployee(int id_emp)
+    {
+        Employee_Node* node_emp = head;
+        if (head == NULL)
+        {
+            cout<< "\n(List Employee is Empty).\n***********";return;
+        }
+        while (node_emp != NULL)
+        {
+            if (node_emp->Get_ID_Employee() == id_emp)
+            {
+                cout << "\n\t Employee Name = " << node_emp->Get_Name_Employee();
+                cout << "\n\t Employee ID   = " << node_emp->Get_ID_Employee();
+                  cout << "\n\t Employee First day of work   = " << node_emp->Get_FirstDayWork_Employee();
+            cout << "\n\t Employee Phone number   = " << node_emp->Get_PhoneNumber_Employee();
+            cout << "\n\t Employee Address   = " << node_emp->Get_Address_Employee();
+            cout << "\n\t Employee Work hours   = " << node_emp->Get_WorkHours_Employee();
+                cout << "\n\t Employee Salary  = " << node_emp->Get_Salary_Employee()<<" S.R ";
+                cout << "\n***********";
+                return ;
+            }
+
+            node_emp = node_emp->Get_Next_Employee();
+        }
+        cout<< "\n(There is no record of this employee in this system).\n***********";
+    }
+ //This method will take the Emplooye ID and delet this Employee
+ //If there is no Employee in this ID NO. it will print there is no employee
+    int DeleteEmployeeRecord(int id_emp)
+    {
+        if (head == NULL)
+        {
+            return -2; 
+        }
+        Employee_Node* node_emp = head;
+        if (node_emp->Get_ID_Employee() == id_emp)
+        {
+            head = node_emp->Get_Next_Employee();
+            free(node_emp); Count_Employee--;
+            return 0; 
+        }
+        Employee_Node* newnode_emp;
+        while (node_emp->Get_Next_Employee() != NULL)
+        {
+            if (node_emp->Get_Next_Employee()->Get_ID_Employee() == id_emp)
+            {
+                newnode_emp = node_emp->Get_Next_Employee();
+                node_emp->Set_Next_Employee(newnode_emp->Get_Next_Employee());
+                free(newnode_emp); Count_Employee--;
+                return 0; 
+            }
+            node_emp = node_emp->Get_Next_Employee();
+        }       
+        return -1;          
+    }
+//This method will take employee ID and it's alow to update this information from take a new inf from user   
+      void UpdateRmployeeRecord(int id_emp)
+    {
+   Employee_Node* node_emp = head;
+   string name_emp,FirstDayWork,PhoneNumber,Address ;
+        int idd_emp,WorkHours;
+        double salary_emp;
+        if (head == NULL)
+        {
+            cout<< "\n(List Employee is Empty).\n***********";return;
+        }
+        while (node_emp != NULL)
+        {
+            if (node_emp->Get_ID_Employee() == id_emp)
+            {
+                cout<< "\n\t(Insert New data this record )\n";
+   cout << "\n\t Insert Employee Name - ";
+        cin.ignore();
+        getline(cin, name_emp, '\n');
+        cout << "\t Insert Employee ID   - "; cin >> idd_emp;
+        cout << "\t Insert Employee First Day of Work    - "; cin.ignore();getline(cin, FirstDayWork, '\n');
+        cout << "\t Insert Employee Phone Number   - "; cin.ignore();getline(cin, PhoneNumber, '\n');
+        cout << "\t Insert Employee Address   - "; cin.ignore();getline(cin, Address, '\n');
+        cout << "\t Insert Employee Work Hours   - "; cin >> WorkHours;
+        cout << "\t Insert Employee Salary  - "; cin >> salary_emp;
+node_emp->Set_ID_Employee(idd_emp);
+node_emp->Set_Name_Employee(name_emp);
+node_emp->Set_FirstDayWork_Employee(FirstDayWork);
+node_emp->Set_PhoneNumber_Employee(PhoneNumber);  
+node_emp->Set_Address_Employee(Address);  
+node_emp->Set_WorkHours_Employee(WorkHours);  
+node_emp->Set_Salary_Employee(salary_emp);  
+ cout<< "\n(The Employee Record Was Modify Successfully).\n***********";return;
+                return ;
+            }
+
+            node_emp = node_emp->Get_Next_Employee();
+        }
+        cout<< "\n(There is no record of this Employee in this system).\n***********";
+    }
+//This method will update salary it will add 2% from the salary for every additional hour
+//on condition the employee hour more than 32 hour
+   void UpdateSalary()
+    {
+   Employee_Node* node_emp = head;
+   string name_emp,FirstDayWork,PhoneNumber,Address ;
+        int idd_emp,WorkHours,new_WorkHours,Hours;
+        double salary_emp,salary;
+        if (head == NULL)
+        {
+            cout<< "\n(List Employee is Empty).\n***********";return;
+        }
+        while (node_emp != NULL)
+        {
+            if (node_emp->Get_WorkHours_Employee() > 32)
+            {
+        
+Hours=node_emp->Get_WorkHours_Employee()-32;
+salary=(node_emp->Get_Salary_Employee()*0.02);
+
+new_WorkHours=(Hours*salary)+node_emp->Get_Salary_Employee();
+   
+ node_emp->Set_Salary_Employee(new_WorkHours);  
+//  cout<< "\n(The Employee Record Was Modify Successfully).\n***********";return;
+                // return ;
+            }
+
+            node_emp = node_emp->Get_Next_Employee();
+        }
+        cout<< "\n(The Employee Update Salary Successfully).\n***********";return;
+                return ;
+        cout<< "\n(There is no record of this Employee in this system).\n***********";
+    }
+
+
+};
+//This is the main method
+int main()
+{
+//It's contain the object list_emp from the private class and variable exit to make sure the user ask to get out
+//The select_emp to know which is the oberation that user ask for
+    Employee_List* list_emp = new Employee_List();
+    int select_emp; bool exit = false;
+        cout << "\n\n\t  * Employee Record Management System * \n\n";
+    cout<<"\n\n 1---> PRESS '1' TO Insert Employee Record:  \n 2---> PRESS '2' TO Delete Employee Record:  \n 3---> PRESS '3' TO Update Employee Record:  \n 4---> PRESS '4' TO Show Employee:  \n 5---> PRESS '5' TO Search Employee:  \n 6---> PRESS '6' TO Update Salary:  \n 7---> PRESS '7' TO EXIT:  \n   ";
+    do
+    {
+
+        cout << "\n\nChoose The Option From A Menu > ";
+        cin >> select_emp;
+        string name_emp,FirstDayWork,PhoneNumber,Address ;
+        int id_emp,WorkHours;
+        double salary_emp;bool newid=false;
+        switch (select_emp)
+        {
+            //This is the oberation that alow for the user to do
+            case 1://To insert a new employee
+        cout << "\n\t Insert Employee Name - ";
+        cin.ignore();
+        getline(cin, name_emp, '\n');
+        
+while(newid == false){
+	newid=true;
+	cout << "\t Insert Employee ID   - "; cin >> id_emp;
+Employee_Node *emp = list_emp->head;		
+while(emp != NULL)
+{
+	if(emp->Get_ID_Employee()==id_emp){
+	cout<<" The Employee ID is present in the List Please Change : ";	
+	newid=false;
+	}
+emp = emp->Get_Next_Employee();
+}
+}
+ 
+          cout << "\t Insert Employee First Day of Work    - "; cin.ignore();getline(cin, FirstDayWork, '\n');
+        
+        cout << "\t Insert Employee Work Hours   - "; cin >> WorkHours;
+        cout << "\t Insert Employee Phone Number   - "; cin.ignore();getline(cin, PhoneNumber, '\n');
+        cout << "\t Insert Employee Address   - "; cin.ignore();getline(cin, Address, '\n');
+        cout << "\t Insert Employee Salary  - "; cin >> salary_emp;
+list_emp->InsertEmployeeRecord(name_emp,id_emp,FirstDayWork,PhoneNumber,Address,WorkHours,salary_emp); cout<< "\n***********";                     break;
+            case 2:
+                cout << "\n\t Insert Employee ID - "; cin >> id_emp;
+                switch(list_emp->DeleteEmployeeRecord(id_emp)){
+                    case -2:
+                    cout <<"\n(List Employee is Empty).\n***********"; 
+                    break;
+                     case -1:
+                    cout<< "\n(There is no Employee with the id "<<id_emp<<" in the system).\n***********"; 
+                    break;
+                      case 0:
+                    cout<<"\n(The Employee Record Was Deleted Successfully).\n***********"; 
+                    break;
+                    default:
+                cout << "\n(This Number Out Of Range).\n***********";
+                break;
+                }
+                break;
+            case 3:                
+                cout << "\n\t Insert Employee ID - "; cin >> id_emp;
+                list_emp->UpdateRmployeeRecord(id_emp);
+                break;
+            case 4:
+            list_emp->ShowEmployee();                
+                break;
+            case 5:
+                 cout << "\n\t Insert Employee ID - "; cin >> id_emp;
+                list_emp->SearchEmployee(id_emp);
+                break;
+            case 6:
+                list_emp->UpdateSalary();
+                break;
+            case 7://To get out from the system
+                cout << "\n(Exited Successfully).\n***********\n";
+                exit = true;
+                break;
+            default://If the user enter a wrong number or not found a NO.
+                cout << "\n(This Number Out Of Range).\n***********";
+                break;
+
+        }
+
+    } while (exit == false);
+}
+//The End of the project
